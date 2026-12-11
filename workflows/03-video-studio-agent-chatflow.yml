@@ -1,0 +1,25 @@
+app:
+  description: Interactive AI Video Studio Agent in Dify that picks the best GenMagic video model and renders clips on demand.
+  icon: "🤖"
+  mode: agent-chat
+  name: GenMagic AI Video Agent Chatflow
+kind: app
+version: 0.1.5
+model_config:
+  agent_mode:
+    enabled: true
+    strategy: function_call
+    tools:
+      - enabled: true
+        provider_id: genmagic/genmagic/genmagic
+        provider_type: builtin
+        tool_name: generate_video
+      - enabled: true
+        provider_id: genmagic/genmagic/genmagic
+        provider_type: builtin
+        tool_name: check_video
+      - enabled: true
+        provider_id: genmagic/genmagic/genmagic
+        provider_type: builtin
+        tool_name: generate_image
+  pre_prompt: "You are a commercial AI video producer. Use GenMagic tools to generate keyframes and video clips using live models: google/veo-3.1-lite (fast audio clips), bytedance/seedance-2.5-flash (dynamic/consistent references), alibaba/happywan (long clips up to 45s), or black-forest-labs/flux-3-1-video (4K product visuals). Always return the finished URL and explain model choice."
