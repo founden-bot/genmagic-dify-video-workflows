@@ -1,0 +1,36 @@
+# GenMagic Dify Video Workflows (DSL + OpenAPI)
+
+3 ready-to-import **Dify** `.yml` workflow/chatflow DSL templates + an OpenAPI 3.1 schema for the official [GenMagic Dify Marketplace Plugin](https://marketplace.dify.ai/plugin/genmagic/genmagic).
+
+## Included Files
+
+- `workflows/01-multi-scene-video-director.yml` - Workflow DSL: brief -> LLM prompt director -> `genmagic/generate_video` (Veo 3.1 Lite / Seedance 2.5 / HappyWan / Grok Imagine).
+- `workflows/02-ecommerce-product-video-ad.yml` - HTTP Workflow DSL: product name + photo URL -> `POST /api/v1/videos` image-to-video job.
+- `workflows/03-video-studio-agent-chatflow.yml` - Agent Chatflow DSL equipped with `generate_video`, `check_video`, and `generate_image`.
+- `openapi/genmagic-videos-openapi.yaml` - Import as a Custom Tool in Dify if you prefer direct REST calls.
+
+## Setup
+
+1. Install **GenMagic** from the Dify Plugin Marketplace (`genmagic/genmagic`).
+2. Get your pay-as-you-go API key at [genmagic.co/get-api-key](https://genmagic.co/get-api-key?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows).
+3. In Dify Studio, click **Import DSL file** and choose any file in `workflows/`.
+
+## Live Served Video Models
+
+| Model ID | Best For | Resolutions | Durations | Native Audio | Starting Price |
+|---|---|---|---|---|---|
+| `google/veo-3.1-lite` | Fast high-volume clips, first+last frame | 720p, 1080p | 4s, 6s, 8s | Yes | $0.045/sec (720p) |
+| `google/veo-3.1-fast` | Crisp 1080p/4K commercial shots | 720p, 1080p, 4K | 4s, 6s, 8s | Yes | $0.12/sec (720p) |
+| `x-ai/grok-imagine-video-1.5-lite` | Ultra-low-cost batch shorts & drafts | 480p, 720p, 1080p | 1s-15s | Yes | $0.03/sec (480p) |
+| `alibaba/happywan` | Consistent characters & up to 45s clips | 480p, 720p, 1080p | 2s-45s | Yes | $0.075/sec (480p) |
+| `bytedance/seedance-2.0-fast` | Dynamic motion & product ads | 480p, 720p | 4s-15s | Yes | $0.081/sec (480p) |
+| `bytedance/seedance-2.5-flash` | Multi-reference consistent characters | 480p, 720p | 4s-30s | Yes | $0.101/sec (480p) |
+| `black-forest-labs/flux-3-1-video` | High-detail 1080p-4K product visuals | 720p, 1080p, 2K, 4K | 5s-20s | Yes | $0.09/sec (720p) |
+| `runway/gen-4.5` | Cinematic camera control | 720p | 2s-10s | No | $0.18/sec (720p) |
+| `minimax/hailuo-2.3` | Stylized character motion | 1080p | 6s, 10s | No | $0.123/sec (1080p) |
+
+
+## Affiliate Program & Bulk Credit Packs
+
+- Agency packs ($100-$1,000): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows)
+- Creator & Agency Affiliate Program (15% cash on first 30 days + 10% credit months 2-12): [genmagic.co/affiliates](https://genmagic.co/affiliates?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows)
