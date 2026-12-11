@@ -1,0 +1,56 @@
+openapi: 3.1.0
+info:
+  title: GenMagic Video Generation API
+  version: 1.0.0
+  description: Pay-as-you-go AI video generation API (Veo 3.1, Seedance 2.0/2.5, HappyWan, FLUX 3.1 Video, Grok Imagine 1.5, Runway Gen-4.5).
+servers:
+  - url: https://genmagic.co/api/v1
+paths:
+  /videos:
+    post:
+      operationId: createVideo
+      summary: Start an async AI video generation job
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                prompt:
+                  type: string
+                model:
+                  type: string
+                  default: google/veo-3.1-lite
+                duration:
+                  type: integer
+                  default: 6
+                resolution:
+                  type: string
+                  default: 720p
+                aspect_ratio:
+                  type: string
+                  default: "16:9"
+                generate_audio:
+                  type: boolean
+                  default: true
+                image:
+                  type: string
+                  description: Optional opening frame image URL
+      responses:
+        "202":
+          description: Video job queued
+  /videos/{id}:
+    get:
+      operationId: getVideo
+      summary: Poll video generation status and retrieve completed MP4 URL
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current job status and output URL once completed
