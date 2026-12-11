@@ -1,0 +1,75 @@
+app:
+  description: Turn a product brief into a 3-scene AI video storyboard and render a Veo 3.1 Lite clip via GenMagic.
+  icon: "🎬"
+  mode: workflow
+  name: GenMagic Multi-Scene AI Video Director
+kind: app
+version: 0.1.5
+workflow:
+  graph:
+    edges:
+      - id: e1
+        source: start
+        target: llm_director
+      - id: e2
+        source: llm_director
+        target: genmagic_video
+      - id: e3
+        source: genmagic_video
+        target: end
+    nodes:
+      - id: start
+        data:
+          type: start
+          title: Video Brief
+          variables:
+            - label: Product or Topic
+              variable: topic
+              type: text-input
+              required: true
+            - label: Aspect Ratio
+              variable: aspect_ratio
+              type: select
+              options: ["9:16", "16:9", "1:1"]
+              default: "9:16"
+            - label: Video Model
+              variable: model
+              type: select
+              options: ["google/veo-3.1-lite", "bytedance/seedance-2.5-flash", "alibaba/happywan", "x-ai/grok-imagine-video-1.5-lite"]
+              default: "google/veo-3.1-lite"
+      - id: llm_director
+        data:
+          type: llm
+          title: Visual Prompt Director
+          prompt_template:
+            - role: system
+              text: "Convert the user's topic into one vivid, single-paragraph AI video generation prompt specifying camera move, lighting, subject action, and optional spoken dialogue in quotes."
+            - role: user
+              text: "Topic: {{#start.topic#}} | Aspect: {{#start.aspect_ratio#}}"
+      - id: genmagic_video
+        data:
+          type: tool
+          title: GenMagic Generate Video
+          provider_id: genmagic/genmagic/genmagic
+          provider_type: builtin
+          tool_name: generate_video
+          tool_parameters:
+            prompt:
+              type: mixed
+              value: "{{#llm_director.text#}}"
+            model:
+              type: mixed
+              value: "{{#start.model#}}"
+            aspect_ratio:
+              type: mixed
+              value: "{{#start.aspect_ratio#}}"
+            duration:
+              type: constant
+              value: 6
+      - id: end
+        data:
+          type: end
+          title: Output Video
+          outputs:
+            - value_selector: [genmagic_video, text]
+              variable: video_result
