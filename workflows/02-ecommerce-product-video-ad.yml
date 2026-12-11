@@ -1,0 +1,51 @@
+app:
+  description: Generate a vertical 9:16 e-commerce product video ad from a product photo URL using GenMagic OpenAPI tool.
+  icon: "🛍️"
+  mode: workflow
+  name: GenMagic E-Commerce Product Video Ad
+kind: app
+version: 0.1.5
+workflow:
+  graph:
+    edges:
+      - id: e1
+        source: start
+        target: http_create
+      - id: e2
+        source: http_create
+        target: end
+    nodes:
+      - id: start
+        data:
+          type: start
+          title: Product Input
+          variables:
+            - label: Product Name
+              variable: product_name
+              type: text-input
+              required: true
+            - label: Product Photo URL
+              variable: image_url
+              type: text-input
+              required: true
+      - id: http_create
+        data:
+          type: http-request
+          title: Start GenMagic Video Job
+          method: post
+          url: https://genmagic.co/api/v1/videos
+          authorization:
+            type: api-key
+            config:
+              type: bearer
+              api_key: "{{#env.GENMAGIC_API_KEY#}}"
+          body:
+            type: json
+            data: '{"model":"google/veo-3.1-lite","prompt":"Commercial studio showcase of {{#start.product_name#}}, smooth dolly push-in, crisp natural light","image":"{{#start.image_url#}}","aspect_ratio":"9:16","duration":6,"resolution":"720p","generate_audio":true}'
+      - id: end
+        data:
+          type: end
+          title: Job Response
+          outputs:
+            - value_selector: [http_create, body]
+              variable: job_json
