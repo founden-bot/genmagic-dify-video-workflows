@@ -1,0 +1,51 @@
+app:
+  name: GenMagic Agency Ad Creative Generator
+  description: Importable Dify DSL workflow turning a client brief into FLUX 3 Pro hero art + Veo 3.1 Lite 9:16 video ad via GenMagic API key (https://genmagic.co/get-api-key?utm_source=github&utm_medium=workflow-template&utm_campaign=15-dify-agency-video-ad-dsl-workflow).
+  mode: workflow
+kind: app
+version: 0.1.5
+workflow:
+  environment_variables:
+    - name: GENMAGIC_API_KEY
+      value_type: secret
+      description: Create a free API key ($0.50 starter credit) at https://genmagic.co/get-api-key?utm_source=github&utm_medium=workflow-template&utm_campaign=15-dify-agency-video-ad-dsl-workflow
+  graph:
+    nodes:
+      - id: start
+        data:
+          type: start
+          title: Client Ad Brief
+          variables:
+            - variable: product_brief
+              label: Product & Hook Brief
+              type: paragraph
+              required: true
+      - id: genmagic_image
+        data:
+          type: http-request
+          title: GenMagic Hero Image (Nano Banana 2.1)
+          method: post
+          url: https://genmagic.co/api/v1/images/generations
+          headers: "Authorization: Bearer {{#env.GENMAGIC_API_KEY#}}\nX-GenMagic-Client: dify-dsl/15"
+          body:
+            type: json
+            data: '{"model":"google/gemini-nano-banana-2.1","prompt":"{{#start.product_brief#}}","size":"1024x1792"}'
+      - id: genmagic_video
+        data:
+          type: http-request
+          title: GenMagic 6s Video Ad (Veo 3.1 Lite)
+          method: post
+          url: https://genmagic.co/api/v1/videos
+          headers: "Authorization: Bearer {{#env.GENMAGIC_API_KEY#}}\nX-GenMagic-Client: dify-dsl/15"
+          body:
+            type: json
+            data: '{"model":"google/veo-3.1-lite","prompt":"{{#start.product_brief#}}","aspect_ratio":"9:16","duration":6,"sound":true}'
+      - id: end
+        data:
+          type: end
+          title: Return Assets & Cost
+          outputs:
+            - variable: image_response
+              value_selector: [genmagic_image, body]
+            - variable: video_job
+              value_selector: [genmagic_video, body]
