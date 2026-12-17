@@ -33,6 +33,7 @@
 ## Affiliate Program & Bulk Credit Packs
 
 - Agency packs ($100-$1,000): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows)
+- **Monthly API Plans (+12% free credit + 12% Auto Top-Up bonus):** Pro (- Agency packs ($100-$1,000): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows)8/mo -> $20 credit), Studio ($49/mo -> $55 credit), and Team & Agency (- Agency packs ($100-$1,000): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows)49/mo -> - Agency packs ($100-$1,000): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows)67 credit) with 60-day rollover, up to 25 free team seats, and VAT/tax-ID invoices: [genmagic.co/pricing#plans](https://genmagic.co/pricing#plans?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows)
 - Creator & Agency Affiliate Program (15% cash on first 30 days + 10% credit months 2-12): [genmagic.co/affiliates](https://genmagic.co/affiliates?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows)
 ## Official SDKs, CLI & MCP (`genmagic@0.2.0`)
 
