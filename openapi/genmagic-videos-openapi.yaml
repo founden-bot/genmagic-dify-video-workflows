@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: GenMagic Video Generation API
-  version: 1.0.0
-  description: Pay-as-you-go AI video generation API (Veo 3.1, Seedance 2.0/2.5, HappyWan, FLUX 3.1 Video, Grok Imagine 1.5, Runway Gen-4.5).
+  title: GenMagic Video, Image & Batch API
+  version: 1.1.0
+  description: Pay-as-you-go AI video, image, and spend-capped Batch API (Veo 3.1, Seedance 2.6, Meta Muse Video 2, Wan 3.0, Kling 4.5 Preview, HappyWan, Nano Banana 3, FLUX 3.1).
 servers:
   - url: https://genmagic.co/api/v1
 paths:
@@ -22,16 +22,16 @@ paths:
                   type: string
                 model:
                   type: string
-                  default: google/veo-3.1-lite
+                  default: meta/muse-video-2
                 duration:
                   type: integer
-                  default: 6
+                  default: 5
                 resolution:
                   type: string
                   default: 720p
                 aspect_ratio:
                   type: string
-                  default: "16:9"
+                  default: "9:16"
                 generate_audio:
                   type: boolean
                   default: true
@@ -54,3 +54,67 @@ paths:
       responses:
         "200":
           description: Current job status and output URL once completed
+  /batches:
+    post:
+      operationId: createBatch
+      summary: Quote ($0 dry-run) or submit a spend-capped batch of up to 12 clips/images PAYG (up to 100 on monthly plans)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type, model, items]
+              properties:
+                type:
+                  type: string
+                  enum: [video, image]
+                  default: video
+                model:
+                  type: string
+                  default: meta/muse-video-2
+                  description: Any live video model (e.g. meta/muse-video-2, kwaivgi/kling-v4.5-preview, google/veo-3.1-lite) or image model (e.g. google/gemini-nano-banana-3)
+                items:
+                  type: array
+                  description: 1-12 items PAYG, up to 100 on Pro/Studio/Team plans
+                  items:
+                    type: object
+                    properties:
+                      custom_id:
+                        type: string
+                      prompt:
+                        type: string
+                      image:
+                        type: string
+                      duration:
+                        type: integer
+                      aspect_ratio:
+                        type: string
+                estimate_only:
+                  type: boolean
+                  default: false
+                  description: Set true for a $0 dry-run quote before spending credit
+                max_total_cents:
+                  type: integer
+                  description: Hard budget cap in USD cents (refuses the batch if estimated spend exceeds it)
+                webhook_url:
+                  type: string
+                  description: Optional Standard Webhooks callback URL notified when all items settle
+      responses:
+        "200":
+          description: Batch quote returned (when estimate_only is true)
+        "202":
+          description: Batch queued for parallel rendering
+  /batches/{id}:
+    get:
+      operationId: getBatch
+      summary: Check batch progress, finished media URLs, and exact billed USD cents
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Live batch status, per-item output URLs, and exact spend
