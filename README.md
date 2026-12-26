@@ -78,3 +78,24 @@ Every model runs on one balance (pay-as-you-go top-ups from $5 that never expire
 - **Agencies & production studios:** [genmagic.co/agencies](https://genmagic.co/agencies)
 - **White-label AI video & image API (unbranded outputs, `X-Cost-Cents` per-call headers):** [genmagic.co/white-label-ai-video-api](https://genmagic.co/white-label-ai-video-api)
 - **Claude & Gemini Agent SDKs:** `npm install claude-agent-sdk-genmagic google-adk-genmagic` / `pip install google-adk-genmagic`
+## Batch Video & Image API, Official SDKs (`v0.5`) & MCP (`co.genmagic/genmagic-mcp` v1.1.0)
+
+Need to render a whole product catalog, ad-variant matrix, or multi-shot storyboard in one call without writing a polling loop? Use the **Batch Video & Image API** (`POST https://genmagic.co/api/v1/batches`) on the same `GENMAGIC_API_KEY` and balance (1 to 12 items per batch on pay-as-you-go, up to 100 items per batch on any monthly plan; `$0` billed on failed items; `estimate_only: true` dry-run pricing + `max_total_cents` spend guard + signed webhook callback):
+
+```bash
+# Python SDK (v0.5.1) & local stdio MCP server (v1.1.0)
+pip install "genmagic>=0.5.1"
+uvx genmagic-mcp
+
+# JavaScript / TypeScript SDK (v0.5.0) & local stdio MCP server (v1.1.0)
+npm install genmagic
+npx -y genmagic-mcp
+
+# Claude Code / Cursor / Codex (Official MCP Registry: co.genmagic/genmagic-mcp)
+claude mcp add genmagic -e GENMAGIC_API_KEY=gm_live_YOUR_KEY -- npx -y genmagic-mcp
+```
+
+- **Batch Video & Image API docs:** [genmagic.co/batch-video-api](https://genmagic.co/batch-video-api?utm_source=github&utm_medium=repo&utm_campaign=batch-api)
+- **Zero-code bulk video & image uploader:** [genmagic.co/bulk-ai-video-generator](https://genmagic.co/bulk-ai-video-generator?utm_source=github&utm_medium=repo&utm_campaign=batch-api)
+- **Zero-signup commercial showcase templates & ROI estimator:** [genmagic.co/commercial-templates](https://genmagic.co/commercial-templates?utm_source=github&utm_medium=repo&utm_campaign=batch-api)
+- **Live video API per-second pricing (Seedance 2.6, Kling 4.5, Veo 3.1, Wan 3.0, Muse Video 2):** [genmagic.co/video-api-pricing](https://genmagic.co/video-api-pricing?utm_source=github&utm_medium=repo&utm_campaign=batch-api)
