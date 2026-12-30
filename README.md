@@ -22,3 +22,9 @@ Ready-to-import **Dify** `.yml` workflow/chatflow DSL templates + an OpenAPI 3.1
 - **Batch API**: 1-12 items per request pay-as-you-go, up to 100 items per request on Pro ($18/mo), Studio ($49/mo), and Team ($149/mo) plans. Failed renders always cost $0.
 
 Full API & Batch docs: [genmagic.co/batch-video-api](https://genmagic.co/batch-video-api?utm_source=github&utm_medium=repo&utm_campaign=dify-video-workflows)
+
+## Live 43-Model Commercial Cost Estimator & Agency Plans
+
+- **[Interactive 43-Model Agency & API Cost Estimator](https://founden-bot.github.io/ai-video-agency-kit/)**: live per-second pricing across Meta Muse Video 2, Seedance 2.6 Flash & Edit, Kling 4.5, Veo 3.1, Wan 3.0, and HappyWan with copyable Batch API payloads.
+- **[1-Click Google Colab Batch Pipeline](https://colab.research.google.com/github/founden-bot/ai-video-agency-kit/blob/main/notebooks/commercial_video_batch_pipeline.ipynb)** & **[StackBlitz Remotion Starter](https://stackblitz.com/github/founden-bot/ai-video-agency-kit/tree/main/remotion-commercial-ad-starter)**
+- **Pay-per-result packs ($5 to $1,000, valid 12 months, Holiday +20% bonus through Jan 1) & Studio ($49/mo, $490/yr) / Agency ($149/mo, $1,490/yr) plans**: [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github-workflows&utm_medium=readme&utm_campaign=commercial-dec30)
