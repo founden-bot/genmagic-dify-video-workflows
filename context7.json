@@ -1,0 +1,6 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "GenMagic Dify AI Video & Batch Workflows",
+  "description": "Importable Dify DSL workflows for multi-model AI video, image, and 100-item spend-capped batches on GenMagic API.",
+  "folders": ["."]
+}
